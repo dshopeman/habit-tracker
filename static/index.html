@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f0f0f" />
+  <meta name="description" content="Track your daily habits" />
+  <title>Habit Tracker</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Habits</h1>
+      <nav>
+        <button class="tab active" data-tab="today">Today</button>
+        <button class="tab" data-tab="history">History</button>
+        <button class="tab" data-tab="manage">Manage</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Today tab -->
+      <section id="tab-today" class="tab-content active">
+        <div id="today-date"></div>
+        <div id="today-progress">
+          <div id="progress-bar-wrap"><div id="progress-bar"></div></div>
+          <span id="progress-label"></span>
+        </div>
+        <ul id="habit-list"></ul>
+        <p id="today-empty" class="empty hidden">No habits scheduled for today. Add some in <strong>Manage</strong>.</p>
+      </section>
+
+      <!-- History tab -->
+      <section id="tab-history" class="tab-content hidden">
+        <h2>Last 30 days</h2>
+        <div id="history-grid"></div>
+      </section>
+
+      <!-- Manage tab -->
+      <section id="tab-manage" class="tab-content hidden">
+        <button id="btn-add" class="btn-primary">+ New Habit</button>
+        <ul id="manage-list"></ul>
+        <p id="manage-empty" class="empty hidden">No habits yet. Create your first one!</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal">
+      <h2 id="modal-title">New Habit</h2>
+      <form id="habit-form">
+        <label>Name
+          <input id="f-name" type="text" placeholder="e.g. Morning run" required maxlength="60" />
+        </label>
+        <label>Color
+          <input id="f-color" type="color" value="#6366f1" />
+        </label>
+        <label>Days</label>
+        <div id="day-picker">
+          <label class="day-btn"><input type="checkbox" value="mon" /><span>M</span></label>
+          <label class="day-btn"><input type="checkbox" value="tue" /><span>T</span></label>
+          <label class="day-btn"><input type="checkbox" value="wed" /><span>W</span></label>
+          <label class="day-btn"><input type="checkbox" value="thu" /><span>T</span></label>
+          <label class="day-btn"><input type="checkbox" value="fri" /><span>F</span></label>
+          <label class="day-btn"><input type="checkbox" value="sat" /><span>S</span></label>
+          <label class="day-btn"><input type="checkbox" value="sun" /><span>S</span></label>
+        </div>
+        <label class="daily-row">
+          <input id="f-daily" type="checkbox" checked />
+          Every day
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel">Cancel</button>
+          <button type="submit" class="btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
